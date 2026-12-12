@@ -1,136 +1,130 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  
-  @keyframes pulseSubtle {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.8; }
-  }
-  
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
-  }
-  
-  .animate-fade-in {
-    animation: fadeIn 0.3s ease-out forwards;
-  }
-  
-  .animate-pulse-subtle {
-    animation: pulseSubtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-  
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
-  }
-}
-
-@layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Core VedTyper Theme Variables (overwritten dynamically by themeManager) */
+    --bg: #0b0e17;
+    --main: #a78bfa;
+    --sub: #64748b;
+    --text: #e2e8f0;
+    --err: #ef4444;
+    --bg-alt: #161b2a;
+    --bg-elevated: #1e2538;
+    --err-extra: #991b1b;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* Typography & Layout Variables */
+    --typing-font: 'Roboto Mono', monospace;
+    --typing-font-size: 1.65rem;
+    --layout-max-width: 960px;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 267 70% 58%; /* Vibrant purple */
+    /* Shadcn / Tailwind HSL Bridge */
+    --background: 225 35% 7%;
+    --foreground: 214 32% 91%;
+    --card: 225 31% 13%;
+    --card-foreground: 214 32% 91%;
+    --popover: 224 30% 17%;
+    --popover-foreground: 214 32% 91%;
+    --primary: 255 92% 76%;
     --primary-foreground: 0 0% 100%;
-
-    --secondary: 174 60% 51%; /* Bright teal */
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 39 90% 50%; /* Vibrant orange */
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 267 70% 58%; /* Ring matches primary */
-
+    --secondary: 225 31% 13%;
+    --secondary-foreground: 214 32% 91%;
+    --muted: 225 31% 13%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 224 30% 17%;
+    --accent-foreground: 214 32% 91%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 20% 22%;
+    --input: 220 20% 22%;
+    --ring: 255 92% 76%;
     --radius: 0.5rem;
   }
 
-  .dark {
-    --background: 224 71% 4%; /* Very dark blue/black */
-    --foreground: 210 40% 98%; /* Light text */
-
-    --card: 224 71% 10%; /* Darker card background */
-    --card-foreground: 210 40% 98%;
-
-    --popover: 224 71% 4%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 267 70% 65%; /* Brighter purple for dark mode */
-    --primary-foreground: 0 0% 100%; /* Contrasting text for primary */
-
-    --secondary: 174 60% 51%; /* Bright teal */
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-
-    --accent: 39 90% 55%; /* Brighter orange for dark mode */
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84.2% 60.2%; /* Vibrant red */
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217 33% 25%; /* Softer border for dark mode */
-    --input: 217 33% 17%; /* Dark input background */
-    --ring: 267 70% 65%; /* Ring matches primary */
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
   }
 
+  html,
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     min-height: 100vh;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  body {
     display: flex;
     flex-direction: column;
-    background-image: radial-gradient(circle at 10% 20%, hsla(267, 70%, 58%, 0.1) 0%, transparent 20%),
-                      radial-gradient(circle at 90% 80%, hsla(174, 60%, 51%, 0.1) 0%, transparent 20%);
+    overflow-x: hidden;
   }
-  
+
   #root {
     flex-grow: 1;
     display: flex;
     flex-direction: column;
   }
-  
+
+  /* Accessible visible focus outline for keyboard navigation */
+  :focus-visible {
+    outline: 2px solid var(--main);
+    outline-offset: 2px;
+  }
+
+  /* Disable transitions & animations when user toggles animations off or prefers-reduced-motion */
+  html.no-animations *,
+  html.no-animations *::before,
+  html.no-animations *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
   }
-  
+
   ::-webkit-scrollbar-track {
-    @apply bg-background;
+    background: var(--bg);
   }
-  
+
   ::-webkit-scrollbar-thumb {
-    @apply bg-primary/30 rounded-full;
+    background: color-mix(in srgb, var(--sub) 45%, transparent);
+    border-radius: 9999px;
   }
-  
+
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-primary/50;
+    background: var(--sub);
   }
 }
 
+@keyframes caretPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.ved-caret-blink {
+  animation: caretPulse 1.05s ease-in-out infinite;
+}
+
+.ved-focus-fade {
+  transition: opacity 220ms ease, transform 220ms ease;
+}
